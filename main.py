@@ -28,7 +28,7 @@ with ui.row().classes('w-full flex justify-center'):
 
 with ui.row().classes('w-full flex'):
     with ui.column().classes('flex-1'):
-        ui.label('Courts').classes('text-bold text-center w-full')
+        ui.label('Courts').classes('text-bold text-center w-full text-4xl')
         with ui.column().classes('w-full justify-center') as courts_column:
             pass
 
