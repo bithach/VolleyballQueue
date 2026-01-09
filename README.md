@@ -9,4 +9,4 @@
 
 ## Other
 
-Make sure you're in the virtual environment before adding more libraries.
+Make sure you're in the virtual environment before adding more libraries. And to do pip freeze --local > requirements.txt to save any new libraries that are added.
