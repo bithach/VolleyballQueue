@@ -39,7 +39,7 @@ class _column(ui.column):
         self.classes(remove='bg-blue-grey-2', add='bg-blue-grey-3')
 
     def unhighlight(self) -> None:
-        self.classes(remove='bg-blue-grey-3', add='bg   -blue-grey-2')
+        self.classes(remove='bg-blue-grey-3', add='bg-blue-grey-2')
 
     def move_card(self) -> None:
         self.court.add_team(ui.dragged_item)
