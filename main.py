@@ -1,17 +1,19 @@
 from nicegui import ui
+import Court as court
 
 courts = []
 
+def handle_drop(title: str, location: str):
+    ui.notify(f'"{title}" is now in {location}')
+
 def add_court():
-    i = len(courts) + 1
-    courts.append('Court' + str(i))
+    newCourt = court.Court('Court ' + str(len(courts) + 1))
+    courts.append(newCourt)
     with courts_column:
-        with ui.row().classes('w-full'):
-            ui.label('Court ' + str(i)).classes('text-center w-full')
+        court.column(newCourt, on_drop=handle_drop)
 
 def remove_court():
-    i = len(courts)
-    if i > 0:
+    if len(courts) > 0:
         courts.pop()
         courts_column.remove(len(courts))
     else:
@@ -27,9 +29,9 @@ with ui.row().classes('w-full flex justify-center'):
     ui.button('Reset', on_click=lambda: reset())
 
 with ui.row().classes('w-full flex'):
-    with ui.column().classes('flex-1'):
+    with ui.column().classes('flex-1') as courts_container:
         ui.label('Courts').classes('text-bold text-center w-full text-4xl')
-        with ui.column().classes('w-full justify-center') as courts_column:
+        with ui.row().classes('w-full justify-center') as courts_column:
             pass
 
 ui.run()
