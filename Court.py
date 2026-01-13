@@ -28,8 +28,8 @@ class _column(ui.column):
     def __init__(self, court, on_drop: Callable[[Item, str], None] | None = None) -> None:
         super().__init__()
         self.court = court
-        with self.classes('bg-blue-grey-2 w-60 p-4 rounded shadow-2 justify-center items-center'):
-            ui.label(court.name).classes('text-center text-lg font-bold')
+        with self.classes('bg-blue-grey-2 w-35 h-50 p-4 rounded shadow-2'):
+            ui.label(court.name).classes('w-full text-center text-lg font-bold')
         self.on('dragover.prevent', self.highlight)
         self.on('dragleave', self.unhighlight)
         self.on('drop', self.move_card)
