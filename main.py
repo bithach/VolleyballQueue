@@ -10,7 +10,7 @@ def add_court():
     newCourt = court.Court('Court ' + str(len(courts) + 1))
     courts.append(newCourt)
     with courts_column:
-        court.column(newCourt, on_drop=handle_drop)
+        newCourt.column(on_drop=handle_drop)
 
 def remove_court():
     if len(courts) > 0:

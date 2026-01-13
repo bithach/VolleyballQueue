@@ -21,7 +21,10 @@ class Court():
         if(team in self.teams):
             self.teams.remove(team)
 
-class column(ui.column):
+    def column(self, on_drop: Callable[[Item, str], None] | None = None) -> 'column':
+        return _column(self, on_drop=on_drop)
+    
+class _column(ui.column):
     def __init__(self, court, on_drop: Callable[[Item, str], None] | None = None) -> None:
         super().__init__()
         self.court = court
