@@ -4,7 +4,7 @@ from typing import Callable, Protocol
 class Item(Protocol):
     title: str
 
-class Court(ui.column):
+class Court():
     def __init__(self, name: str):
         self.name = name
         self.teams = []
