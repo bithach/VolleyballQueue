@@ -19,6 +19,11 @@ def remove_court():
     else:
         ui.notify('No courts to remove')
 
+   
+def add_team():
+    ui.notify('Team Added')
+
+
 def reset():
     courts.clear()
     courts_column.clear()
@@ -26,7 +31,10 @@ def reset():
 with ui.row().classes('w-full flex justify-center'):
     ui.button('Add Court', on_click=lambda: add_court())
     ui.button('Remove Court', on_click=lambda: remove_court())
+    ui.button('Add Team', on_click=add_team)
     ui.button('Reset', on_click=lambda: reset())
+    ui.button('W', color='green')
+    ui.button('L', color='red')
 
 with ui.row().classes('w-full flex'):
     with ui.column().classes('flex-1') as courts_container:
