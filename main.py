@@ -2,6 +2,7 @@ from nicegui import ui
 import Court as court
 
 courts = []
+teams = []
 
 def handle_drop(title: str, location: str):
     ui.notify(f'"{title}" is now in {location}')
@@ -19,12 +20,29 @@ def remove_court():
     else:
         ui.notify('No courts to remove')
 
-   
-def add_team():
-    ui.notify('Team Added')
 
+def add_team():
+    with ui.dialog() as dialog:
+        with ui.card():
+            ui.label('Enter Team Name:')
+            team_name_input = ui.input(placeholder='Team Name')
+            
+            def create_team():
+                if team_name_input.value.strip():
+                    ui.notify(f'Team "{team_name_input.value}" Added')
+                    teams.append(team_name_input.value)
+                    dialog.close()
+                else:
+                    ui.notify('Please enter a valid team name.')
+                    
+            with ui.row():
+                ui.button('Create', on_click=create_team, color = 'green')
+                ui.button('Cancel', on_click=dialog.close, color = 'red')
+    
+    dialog.open()
 
 def reset():
+    teams.clear()
     courts.clear()
     courts_column.clear()
 
